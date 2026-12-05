@@ -10,8 +10,21 @@ const items = await Promise.all(
 );
 ---
 
-{items.map(({entry, Content}) => (
-  <Showcase id={entry.id} data={entry.data}>
-    <Content />
-  </Showcase>
-))}
+<article>
+  {items.map(({entry, Content}) => (
+    <Showcase id={entry.id} data={entry.data}>
+      <Content />
+    </Showcase>
+  ))}
+</article>
+
+<style>
+  article {
+    background:
+      radial-gradient(circle at 0 0, var(--bg-overlay) 2px, transparent 2.5px),
+      radial-gradient(circle at 0 0, var(--bg-active) 1px, transparent 1.5px);
+    background-size:
+      100px 100px,
+      20px 20px;
+  }
+</style>

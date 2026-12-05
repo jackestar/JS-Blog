@@ -5,6 +5,8 @@ import {docsLoader, i18nLoader} from '@astrojs/starlight/loaders';
 import {docsSchema, i18nSchema} from '@astrojs/starlight/schema';
 import {skillKeys} from './components/showcase/skills';
 
+const fit = z.enum(['cover', 'contain']).default('cover');
+
 const showcases = defineCollection({
   loader: glob({pattern: '*.md', base: './src/content/showcases'}),
   schema: ({image}) =>
@@ -14,14 +16,19 @@ const showcases = defineCollection({
       media: z
         .array(
           z.discriminatedUnion('type', [
-            z.object({type: z.literal('image'), src: image(), alt: z.string()}),
+            z.object({
+              type: z.literal('image'),
+              src: image(),
+              alt: z.string(),
+              fit,
+            }),
             z.object({
               type: z.literal('video'),
-              // Videos /public.
               src: z.string(),
               webm: z.string().optional(),
               poster: image(),
               alt: z.string(),
+              fit,
             }),
           ]),
         )

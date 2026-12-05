@@ -10,6 +10,7 @@
     "outDir": "build",
     "declaration": false,
     "composite": false,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "plugins": [
       {
         "name": "@astrojs/ts-plugin"
@@ -21,9 +22,9 @@
     }
   },
   "include": [
+    ".astro/types.d.ts",
     "src/**/*.ts",
     "test/**/*.ts",
-    ".astro/types.d.ts",
     "src/**/*.astro"
   ],
   "exclude": [

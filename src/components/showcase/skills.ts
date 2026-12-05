@@ -17,6 +17,12 @@ export const skills = {
   inkscape: {icon: 'simple-icons:inkscape', label: 'Inkscape'},
   linux: {icon: 'simple-icons:linux', label: 'Linux'},
   git: {icon: 'simple-icons:git', label: 'Git'},
+  pwa: {icon: 'simple-icons:pwa', label: 'PWA'},
+  android: {icon: 'simple-icons:android', label: 'Android'},
+  supabase: {icon: 'simple-icons:supabase', label: 'Supabase'},
+  preact: {icon: 'simple-icons:preact', label: 'Preact'},
+  postgresql: {icon: 'simple-icons:postgresql', label: 'PostgreSQL'},
+  // git: {icon: 'simple-icons:git', label: 'Git'},
   // Local icon: src/icons/avr.svg
   // avr: {icon: 'avr', label: 'AVR'},
 } as const satisfies Record<string, Skill>;

@@ -31,6 +31,7 @@ const slides = await Promise.all(
       {slides.map((slide, i) => (
         <div
           class="slide"
+          data-fit={slide.fit}
           role="group"
           aria-roledescription="slide"
           aria-label={`${i + 1} / ${slides.length}`}
@@ -118,6 +119,11 @@ const slides = await Promise.all(
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .slide[data-fit='contain'] :global(img),
+  .slide[data-fit='contain'] video {
+    object-fit: contain;
   }
 
   .dots {
