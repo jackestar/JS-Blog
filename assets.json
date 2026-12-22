@@ -1,0 +1,13 @@
+{
+  "models/ESP01-Driver.jpg": {"sha256": "13b87da45035410480f93ff21ec535f7814a479f42a0f28c67ca9c480f5f075a"},
+  "models/ESP01-Driver-v2.png": {"sha256": "1f9a2935d1a5a179f5bd4a058fc89e4c53afbae60248b3f5fecd024449e1869e"},
+  "models/TDA75610LV-v2.png": {"sha256": "7f7c135592052459e304c44fca681fbd4fa6f3840a8bf391f86a08813c9b302a"},
+  "models/TDA75610.png": {"sha256": "b8b71b5628a016243d9eb88527556ef65295b629ac4ce8adb7c22bd32733faa7"},
+  "models/UltraSonic.png": {"sha256": "3605948066b438da369780512435e21334ebed3b513f07f7d07f63c204157a3a"},
+  "showcases/ESP32C3-Kitchen.mp4": {"sha256": "82d301689b2940726f229627aa2d062bd614688fc9878fef29ab9fb9cdc93b7d"},
+  "showcases/ESP32C3-Kitchen.webm": {"sha256": "01d9a960271f3d428b6acb30ac6271bba68661f22819c7ed679cd1897e78a88c"},
+  "showcases/layout.mp4": {"sha256": "559524fd29eb49dc1d7a2a23087e55d04c2c594f9c31288a57c102dd20d2e932"},
+  "showcases/layout.webm": {"sha256": "9e2015d1c0223b2b122a5b8d1792be8f462e5321b5dd42197f1d628ef5b76d44"},
+  "showcases/schematic.mp4": {"sha256": "561c33fe08d0f00ca5007178c04fce998aea8ee7a54a783b9f878bf80956d280"},
+  "showcases/schematic.webm": {"sha256": "d36179318003536a798da75c9f711015b2660cb97e0f163d4555c96e6226b9db"}
+}
