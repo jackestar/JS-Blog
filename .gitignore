@@ -27,3 +27,7 @@ pnpm-debug.log*
 *.glb
 *.pdf
 *.tmp
+
+public/**/*.glb
+public/**/*.mp4
+public/**/*.webm
