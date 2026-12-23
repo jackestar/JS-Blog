@@ -1,0 +1,69 @@
+---
+title: Business Field Operations - Field Operations
+description: Overview
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+<span class="badge badge--danger">WIP</span>
+
+# Diseño de aplicaciones para el usuario y empresas
+
+El desarrollo de aplicaciones se ha acelerado en los últimos años con frameworks, componentización, proveedores de servicios, wrappers y, por supuesto, IA. Una empresa pequeña ahora puede permitirse una solución hiperpersonalizada sin la necesidad de contratar a todo un equipo; la abstracción en frameworks y servicios (wrappers) ha permitido esta revolución. Pero, aun así, son necesarios la experiencia y el criterio al momento de diseñar aplicaciones.
+
+## El problema y las limitaciones
+
+La aplicación está orientada a la captura y actualización de inventarios en distintos establecimientos y para distintas marcas, así como a la gestión de los empleados y sus tareas. El empleado debe ser capaz de llenar los datos de forma correcta en lugares donde puede no haber acceso a internet y, a su vez, se debe verificar que la captura de datos se realizó en el sitio.
+
+## Cada vez más formas de hacer una aplicación
+
+Al momento de diseñar una aplicación se debe tener definido el caso de uso y los usuarios que tendrán acceso a esta. Para este caso (**gestión de inventario, CRM y gestión de usuarios**), tanto empleados como jefes tienen acceso a la aplicación principalmente desde dispositivos móviles. En esta oportunidad, una PWA es la solución adecuada: permite a los usuarios de Android, iOS y prácticamente cualquier sistema operativo con un navegador hacer uso de la aplicación, eliminando el intermediario de una tienda de aplicaciones o el sideload. Al no ser una aplicación donde el rendimiento sea crítico, una aplicación nativa no es necesaria; además, una PWA cubre perfectamente las funcionalidades requeridas.
+
+## Arquitectura del proyecto
+
+La escalabilidad de un proyecto define qué tan costoso será el mantenimiento y el crecimiento del mismo, por lo que la estructura debe estar bien definida. A su vez, el proyecto se trabajó como una plantilla desde el principio.
+
+### Monorepo en GitHub
+
+Naturalmente, el control de versiones es fundamental, pero la estructura y la forma de trabajar en el repositorio también importan. Se optó por el uso de [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) para definir los commits de forma clara y por Gitflow para definir la estructura de ramificaciones. A su vez, en cuanto a la estructura de carpetas, para este proyecto se decidió utilizar un monorepo que contiene tanto la base de datos como la PWA de forma separada (backend y frontend).
+
+<FileTree>
+- PWA
+   - BusinessFieldOps/ frontend
+- DB/ backend (base de datos)
+- src/
+    - favicon.svg
+- .github/ workflows, instrucciones
+</FileTree>
+
+### Tecnologías en el Frontend
+
+Para el frontend, la base (bundler) es [Tauri](v2.tauri.app), ya que permite empaquetar una aplicación web utilizando el motor web del sistema sin necesidad de empaquetarlo como hacen soluciones como Electron. Además, se utiliza [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) para integrar la PWA y [Preact](https://preactjs.com/), una versión ligera de React que conserva gran parte de la compatibilidad. Para la internacionalización (i18n) se eligió [Paraglide JS](https://paraglidejs.com/). Como lenguaje de diseño se optó por [Material Design 3](https://m3.material.io/) por ser un tipo de interfaz conocido e intuitivo, implementado con la librería de componentes [MDUI](https://www.mdui.org/). Por último, para la sincronización de la base de datos se eligió [Dexie.js](https://dexie.org/) con el fin de abstraer la complejidad de IndexedDB.
+
+### Base de datos
+
+Se optó por una base de datos relacional [PostgreSQL](https://www.postgresql.org/) con esquemas declarativos, hospedada en [Supabase](https://supabase.com/), plataforma con la cual también se maneja la autenticación de usuarios.
+
+### Test and Check (CI/CD)
+
+El código escrito también debe seguir una estructura común y corregir errores; para automatizar esto existen los linters, por lo que se utiliza [ESLint](https://eslint.org/) junto con [Google TS Style Guide - GTS](https://google.github.io/styleguide/tsguide.html). En principio, `GTS` requiere configuración para evitar que se redefina bajo la configuración habitual y para definir su scope en archivos TS/JS, además de la configuración para Preact.
+
+GitHub Actions corre para verificar que la compilación pase Paraglide y `tsc`, así como el linting. Para las ramas `develop` y `main`, también corre un build completo.
+
+## Offline First
+
+> Si no hay conexión, o si se corta, se puede seguir trabajando.
+
+La aplicación tiene un enfoque offline-first, es decir, debe funcionar perfectamente sin conexión a internet, lo cual redefine su arquitectura por completo.
+
+### Reference sync
+
+### Multiple Users?
+
+### Draft
+
+Al llenar un reporte, la aplicación genera un draft que se guarda automáticamente; esto permite al usuario cerrar la aplicación y continuar donde lo dejó.
+
+### Idempotencia
+
+> El usuario manda un reporte a la base de datos; esta lo recibe, pero la conexión se cae y el usuario no sabe si la base de datos recibió los datos. Para la aplicación fue un envío fallido y lo vuelve a intentar, generando un duplicado. ¿Cómo solucionar esto?

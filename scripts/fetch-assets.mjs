@@ -8,7 +8,11 @@ const cache = 'node_modules/.cache/assets'; // node_modules is cached by Netlify
 const {B2_KEY_ID, B2_APP_KEY, B2_BUCKET} = process.env;
 
 const manifest = JSON.parse(await readFile('assets.json', 'utf8'));
-const exists = p => access(p).then(() => true, () => false);
+const exists = p =>
+  access(p).then(
+    () => true,
+    () => false,
+  );
 const sha = buf => createHash('sha256').update(buf).digest('hex');
 
 let auth; // authorize lazily, only if something must be downloaded

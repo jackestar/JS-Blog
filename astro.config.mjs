@@ -130,6 +130,10 @@ const sidebar = [
         label: 'ESP01S Kitchen Driver',
         link: '/blog/kicad/esp01s-kitchen-driver/',
       },
+      {
+        label: 'ESP32S Kitchen Driver',
+        link: '/blog/kicad/esp32c3-kitchen-driver',
+      },
       {label: 'Mini Ultrasonico', link: '/blog/kicad/ultrasonic/'},
     ],
   },
@@ -139,6 +143,14 @@ const sidebar = [
     items: [
       {label: 'Introducción', link: '/blog/pac22/'},
       {label: 'Instalación ArchLinux', link: '/blog/pac22/installation/'},
+    ],
+  },
+  {
+    label: 'Business Field Ops',
+    link: '/blog/business-field-ops/',
+    items: [
+      {label: 'Overview', link: '/blog/business-field-ops/'},
+      {label: 'Field Ops', link: '/blog/business-field-ops/showcase'},
     ],
   },
   {
