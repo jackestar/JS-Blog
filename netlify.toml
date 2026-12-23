@@ -1,3 +1,18 @@
 [build]
   command = "node scripts/fetch-assets.mjs public && pnpm run build"
   publish = "dist"
+
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+
+[[headers]]
+  for = "/showcases/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noai, noimageai"
