@@ -1,0 +1,85 @@
+---
+import TopicGrid from '@components/TopicGrid.astro';
+import TopicCard from '@components/TopicCard.astro';
+---
+
+<article>
+  <TopicGrid>
+    <TopicCard
+      title="Diseno de Hardware"
+      icon="tabler:cpu"
+      href="/blog/baremetal/"
+    >
+      VHDL, Quartus, Max+Plus II, EPLD, CPLD
+    </TopicCard>
+
+    <TopicCard
+      title="Microcontrolladores"
+      icon="tabler:cpu"
+      href="/blog/kicad/"
+    >
+      STM32, AVR, ESP32, ASM, Baremetal, Embeded Linux
+    </TopicCard>
+
+    <TopicCard
+      title="Diseno Electronica"
+      icon="tabler:circuit-transistor-npn"
+      href="/blog/business-field-ops/"
+    >
+      Diseno de Librerias, KiCad, Seleccion de tecnoligias, Electronica
+      Industrial, Electronica de Potencia, Diseno de PCB
+    </TopicCard>
+
+    <TopicCard
+      title="Simulacion"
+      icon="tabler:wave-sine"
+      href="/blog/ejercicios-electronica-i/"
+    >
+      LTSpice, MATLAB, Scilab, Quartus
+    </TopicCard>
+
+    <TopicCard
+      title="Programacion"
+      icon="tabler:terminal-2"
+      href="/blog/ejercicios-electronica-ii/"
+    >
+      C/C++, Rust, Python, Bash, Javascript/Typescript
+    </TopicCard>
+
+    <TopicCard
+      title="Sistemas Linux"
+      icon="tabler:device-desktop-code"
+      href="/blog/papers/"
+    >
+      Kernel Personalizado, Arch, Debian, Ubuntu, Scripting, Headless
+    </TopicCard>
+
+    <TopicCard title="Diseno y CAD" icon="tabler:file-3d" href="/blog/papers/">
+      AutoCAD, GIMP, Inkscape, FreeCAD, Revit, Blender, Diseno Web, Diseno
+      Grafico
+    </TopicCard>
+
+    <TopicCard
+      title="Ingenieria Industrial"
+      icon="tabler:circuit-transformer"
+      href="/blog/papers/"
+    >
+      Control de Motores, Instrumentacion, PLC
+    </TopicCard>
+
+    <TopicCard
+      title="Documentacion e Investigacion"
+      icon="tabler:file-text"
+      href="/blog/papers/"
+    >
+      Seleccion de tecnologias, Lectura y Creacion de Planos, Automatizacion,
+      Optimizacion, Sistemas de Control, Dibujo tecnico
+    </TopicCard>
+  </TopicGrid>
+</article>
+
+<style>
+  article {
+    padding: 1em;
+  }
+</style>

@@ -1,12 +1,14 @@
 ---
-import Hero from '../components/portfolioSections/Hero.astro';
-import Showcases from '../components/showcase/Showcases.astro';
+import Hero from '@components/portfolioSections/Hero.astro';
+import Showcases from '@components/showcase/Showcases.astro';
+import SkillSection from '@components/portfolioSections/SkillSection.astro';
 import Layout from '../layouts/PortfolioLayout.astro';
 ---
 
 <Layout>
   <Hero />
   <Showcases />
+  <SkillSection />
 </Layout>
 
 <style is:global>
