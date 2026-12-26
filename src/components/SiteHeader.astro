@@ -16,7 +16,11 @@ const {
 const isBlog = mode === 'blog';
 ---
 
-<header data-mode={mode}>
+<div
+  class="site-header"
+  data-site-header
+  data-mode={mode}
+  role={isBlog ? undefined : 'banner'}
   <div class="brand">
     <a href={homeHref}>
       <h3>Jackestar</h3>
@@ -90,7 +94,7 @@ const isBlog = mode === 'blog';
       </div>
     </div>
   </div>
-</header>
+</div>
 
 <script>
   const KEY = 'starlight-theme';
@@ -107,7 +111,7 @@ const isBlog = mode === 'blog';
     if (e.matches && panel?.matches(':popover-open')) panel.hidePopover();
   });
 
-  const header = document.querySelector('header');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (header) {
     new ResizeObserver(() => {
       document.documentElement.style.setProperty(
@@ -119,20 +123,25 @@ const isBlog = mode === 'blog';
 </script>
 
 <style>
-  header {
+  .site-header {
     position: relative;
+    box-sizing: border-box;
     display: flex;
     justify-content: end;
     align-items: center;
     border-bottom: 0.1rem solid var(--border);
-    min-width: 50%;
-    /* width: 100vw; */
     color: var(--text-body);
     font-weight: 300;
     padding: 1em;
     user-select: none;
     background: var(--bg);
     z-index: 1000;
+  }
+
+  .site-header[data-mode='blog'] {
+    block-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--sl-nav-pad-x, 1em);
   }
 
   div.brand {
@@ -144,7 +153,7 @@ const isBlog = mode === 'blog';
   }
 
   /* Shared layout for every header block, including those inside .panel */
-  header > :not(.panel, .menu),
+  .site-header > :not(.panel, .menu),
   .panel > * {
     display: flex;
     align-items: center;
@@ -179,14 +188,14 @@ const isBlog = mode === 'blog';
     border-right: 0.1rem solid var(--border);
   }
 
-  header a {
+  .site-header a {
     text-decoration: none;
     color: var(--text-body);
     display: flex;
     justify-content: center;
     align-items: center;
   }
-  header a:hover,
+  .site-header a:hover,
   div.item:hover {
     color: var(--text-title);
   }
@@ -222,7 +231,7 @@ const isBlog = mode === 'blog';
   @media (orientation: portrait) {
     .menu {
       display: flex;
-      padding-right: 2rem;
+      /* padding-right: 2rem; */
     }
     .social,
     .search {
@@ -233,7 +242,7 @@ const isBlog = mode === 'blog';
     .panel {
       /* override the popover UA styles */
       position: fixed;
-      inset: var(--sl-nav-height, 3em) 0 auto 0; /* top-layer elements position against the viewport */
+      inset: var(--header-h, var(--sl-nav-height, 3em)) 0 auto 0; /* top-layer elements position against the viewport */
       width: auto;
       height: auto;
       margin: 0;
@@ -254,7 +263,7 @@ const isBlog = mode === 'blog';
     .panel:popover-open {
       display: flex;
     }
-    header[data-open] .panel {
+    .site-header[data-open] .panel {
       display: flex;
     }
 

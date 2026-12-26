@@ -96,6 +96,12 @@ sl-sidebar-pane, .right-sidebar {
   padding:0;
   border:none;
   display:flex;
+  align-items: stretch;
+}
+
+.header > .site-header {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 button.sl-menu-button {
