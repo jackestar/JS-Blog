@@ -8,7 +8,7 @@ import {skillKeys} from './components/showcase/skills';
 const fit = z.enum(['cover', 'contain']).default('cover');
 
 const showcases = defineCollection({
-  loader: glob({pattern: '*.md', base: './src/content/showcases'}),
+  loader: glob({pattern: '**/*.md', base: './src/content/showcases'}),
   schema: ({image}) =>
     z.object({
       title: z.string(),

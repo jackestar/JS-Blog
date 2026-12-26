@@ -1,19 +1,39 @@
 ---
-import Hero from '@components/portfolioSections/Hero.astro';
-import Showcases from '@components/showcase/Showcases.astro';
-import SkillSection from '@components/portfolioSections/SkillSection.astro';
-import Layout from '../layouts/PortfolioLayout.astro';
+import '../styles/theme.css';
 ---
 
-<Layout>
-  <Hero />
-  <Showcases />
-  <SkillSection />
-</Layout>
-
-<style is:global>
-  * {
-    margin: 0;
-    padding: 0;
-  }
-</style>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Jackestar</title>
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('site-lang');
+        } catch {}
+        let lang = stored === 'es' || stored === 'en' ? stored : null;
+        if (!lang) {
+          const preferred = (
+            navigator.languages?.length
+              ? navigator.languages
+              : [navigator.language || '']
+          )
+            .map(value => value.toLowerCase())
+            .find(value => value.startsWith('es') || value.startsWith('en'));
+          lang = preferred ? preferred.slice(0, 2) : 'es';
+        }
+        location.replace(`/${lang}/`);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href="/es/">Español</a> · <a href="/en/">English</a>
+    </p>
+  </body>
+</html>

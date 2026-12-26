@@ -2,23 +2,26 @@
 import type {CollectionEntry} from 'astro:content';
 import MediaCarousel from './MediaCarousel.astro';
 import SkillList from './SkillList.astro';
+import {localizePath, type Locale} from '../../i18n';
 
 interface Props {
   id: string;
+  lang: Locale;
   data: CollectionEntry<'showcases'>['data'];
 }
 
-const {id, data} = Astro.props;
+const {id, lang, data} = Astro.props;
 const external = data.link?.startsWith('http');
+const link = data.link && !external ? localizePath(data.link, lang) : data.link;
 ---
 
 <section id={id} class="showcase">
-  <MediaCarousel media={data.media} />
+  <MediaCarousel media={data.media} lang={lang} />
   <div class="text">
     <h2>
-      {data.link ? (
+      {link ? (
         <a
-          href={data.link}
+          href={link}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
         >

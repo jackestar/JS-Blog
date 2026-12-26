@@ -1,15 +1,15 @@
 ---
 title: Business Field Operations
-order: 1
+order: 3
 media:
   - type: image
-    src: ./img/BFO-Logo.png
-    alt: Logo
+    src: ../img/BFO-Logo.png
+    alt: Logotipo de Business Field Operations
   - type: image
-    src: ./img/BFO-architecture.svg
-    alt: Architecture
+    src: ../img/BFO-architecture.svg
+    alt: Arquitectura de Business Field Operations
     fit: contain
 skills: [preact, typescript, postgresql, supabase, pwa, android]
 ---
 
-An app that helps you manage your business operations efficiently. 
+Una aplicación que te ayuda a gestionar las operaciones de tu negocio de forma eficiente.

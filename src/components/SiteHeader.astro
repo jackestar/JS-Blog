@@ -1,19 +1,28 @@
 ---
 import {Icon} from 'astro-icon/components';
+import {
+  defaultLocale,
+  getDictionary,
+  localizePath,
+  otherLocale,
+  type Locale,
+} from '../i18n';
 
 interface Props {
   mode?: 'site' | 'blog';
-  lang?: string;
+  lang?: Locale;
   altLangHref?: string;
   homeHref?: string;
 }
 const {
   mode = 'blog',
-  lang = 'es',
+  lang = defaultLocale,
   altLangHref = '#',
-  homeHref = '/',
+  homeHref = localizePath('/', lang),
 } = Astro.props;
 const isBlog = mode === 'blog';
+const other = otherLocale(lang);
+const t = getDictionary(lang);
 ---
 
 <div
@@ -21,6 +30,7 @@ const isBlog = mode === 'blog';
   data-site-header
   data-mode={mode}
   role={isBlog ? undefined : 'banner'}
+>
   <div class="brand">
     <a href={homeHref}>
       <h3>Jackestar</h3>
@@ -50,7 +60,7 @@ const isBlog = mode === 'blog';
       <button
         class="icon-button"
         type="button"
-        aria-label="Menu"
+        aria-label={t.header.menu}
         popovertarget="header-panel"
       >
         <Icon name="tabler:menu-2" size={20} class="icon" />
@@ -61,13 +71,13 @@ const isBlog = mode === 'blog';
   <div class="panel" id="header-panel" popover>
     <nav>
       <div class="item">
-        <a href="/blog/about/">About</a>
+        <a href={localizePath('/blog/about/', lang)}>{t.header.about}</a>
       </div>
       <div class="item">
-        <a href="/blog/kicad/">Projects</a>
+        <a href={localizePath('/blog/kicad/', lang)}>{t.header.projects}</a>
       </div>
       <div class="item">
-        <a href="/blog/">Blog</a>
+        <a href={localizePath('/blog/', lang)}>{t.header.blog}</a>
       </div>
     </nav>
 
@@ -75,8 +85,8 @@ const isBlog = mode === 'blog';
       <div class="item">
         <a
           href={altLangHref}
-          aria-label="Change language"
-          hreflang={lang === 'en' ? 'es' : 'en'}
+          aria-label={t.header.changeLanguage}
+          hreflang={other}
         >
           <Icon name="tabler:language-hiragana" size={20} class="icon" />
         </a>
@@ -86,7 +96,7 @@ const isBlog = mode === 'blog';
           class="icon-button"
           id="theme-toggle"
           type="button"
-          aria-label="Toggle theme"
+          aria-label={t.header.toggleTheme}
         >
           <Icon name="tabler:moon-2" size={20} class="icon icon-moon" />
           <Icon name="tabler:sun" size={20} class="icon icon-sun" />
@@ -95,6 +105,13 @@ const isBlog = mode === 'blog';
     </div>
   </div>
 </div>
+
+<script is:inline define:vars={{lang}}>
+  try {
+    localStorage.setItem('site-lang', lang);
+  } catch {}
+  document.cookie = `nf_lang=${lang}; path=/; max-age=31536000; samesite=lax`;
+</script>
 
 <script>
   const KEY = 'starlight-theme';

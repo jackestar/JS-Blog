@@ -1,13 +1,21 @@
 ---
 import PCBTraceBackground from '../PCBTraceBackground.astro';
 import brandLogo from '@assets/Brand-Clear.svg';
+import {getDictionary, type Locale} from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const {lang} = Astro.props;
+const t = getDictionary(lang);
 ---
 
 <main>
   <PCBTraceBackground speed={3} target="[data-pcb-target]" />
   <div class="card">
     <div class="hab">
-      <strong>Ingeniero Electrónico · Programador · Diseñador</strong>
+      <strong>{t.site.role}</strong>
     </div>
     <div class="name">
       <h1>Juan Galíndez.</h1>
@@ -16,7 +24,7 @@ import brandLogo from '@assets/Brand-Clear.svg';
   </div>
   <div class="hero">
     <div class="profile" data-pcb-target>
-      <img src={brandLogo.src} alt="Profile" />
+      <img src={brandLogo.src} alt={t.site.profileAlt} />
       <!-- <div class="brand"> -->
       <!--   <img src={brandLogo.src} alt="Brand" /> -->
       <!-- </div> -->

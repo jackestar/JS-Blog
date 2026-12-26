@@ -2,6 +2,33 @@
   command = "node scripts/fetch-assets.mjs public && pnpm run build"
   publish = "dist"
 
+# Send `/` to the browser's language when there is no `nf_lang` preference.
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
+[[redirects]]
+  from = "/"
+  to = "/es/"
+  status = 302
+  force = true
+
+# Keep old unprefixed blog links working.
+[[redirects]]
+  from = "/blog/*"
+  to = "/es/blog/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/es/blog/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/models/*"
   [headers.values]

@@ -2,17 +2,32 @@
 import Header from '@components/Header.astro';
 import '../styles/theme.css';
 import {Font} from 'astro:assets';
+import {getDictionary, localizePath, otherLocale, type Locale} from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const {lang} = Astro.props;
+const t = getDictionary(lang);
+const altLang = otherLocale(lang);
+const canonical = new URL(localizePath(Astro.url.pathname, lang), Astro.site);
+const altHref = new URL(localizePath(Astro.url.pathname, altLang), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <Font cssVariable="--font-outline" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>Portfolio Juan (Jackestar) Galindez</title>
+    <title>{t.site.title}</title>
+    <meta name="description" content={t.site.description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang={lang} href={canonical.href} />
+    <link rel="alternate" hreflang={altLang} href={altHref.href} />
     <script is:inline>
       const stored = localStorage.getItem('starlight-theme');
       const theme =
@@ -24,7 +39,7 @@ import {Font} from 'astro:assets';
     </script>
   </head>
   <body>
-    <Header mode="site" />
+    <Header mode="site" lang={lang} />
     <slot />
   </body>
 </html>

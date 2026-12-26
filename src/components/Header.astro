@@ -1,26 +1,37 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro';
 import SiteHeader from './SiteHeader.astro';
+import {
+  alternateLocalePath,
+  defaultLocale,
+  isLocale,
+  localizePath,
+  type Locale,
+} from '../i18n';
 
 interface Props {
   mode?: 'site' | 'blog';
+  lang?: Locale;
 }
 
-//const {locale} = Astro.locals.starlightRoute ?? Astro.props; // depends on Starlight version
-//const lang = locale ?? 'en';
-const lang = 'es';
-// const other = lang === 'en' ? 'es' : 'en';
-const other = 'en';
-
-// swap the locale segment in the URL
-const altLangHref = Astro.url.pathname.replace(`/${lang}/`, `/${other}/`);
+let routeLocale: string | undefined;
+try {
+  routeLocale =
+    Astro.locals.starlightRoute?.locale ?? Astro.locals.starlightRoute?.lang;
+} catch {
+  // Portfolio pages are not rendered inside Starlight.
+}
+const detected = routeLocale ?? Astro.props.lang;
+const lang: Locale = isLocale(detected) ? detected : defaultLocale;
+const altLangHref = alternateLocalePath(Astro.url.pathname, lang);
+const homeHref = localizePath('/', lang);
 ---
 
 <SiteHeader
   mode={Astro.props.mode}
   lang={lang}
   altLangHref={altLangHref}
-  homeHref="/"
+  homeHref={homeHref}
 >
   <Search slot="search" {...Astro.props} />
 </SiteHeader>

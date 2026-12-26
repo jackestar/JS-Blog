@@ -1,0 +1,29 @@
+---
+import Hero from '@components/portfolioSections/Hero.astro';
+import Showcases from '@components/showcase/Showcases.astro';
+import SkillSection from '@components/portfolioSections/SkillSection.astro';
+import Layout from '../../layouts/PortfolioLayout.astro';
+import {isLocale, locales} from '../../i18n';
+
+export function getStaticPaths() {
+  return locales.map(lang => ({params: {lang}}));
+}
+
+const lang = Astro.params.lang;
+if (!isLocale(lang)) {
+  return Astro.redirect('/');
+}
+---
+
+<Layout lang={lang}>
+  <Hero lang={lang} />
+  <Showcases lang={lang} />
+  <SkillSection lang={lang} />
+</Layout>
+
+<style is:global>
+  * {
+    margin: 0;
+    padding: 0;
+  }
+</style>

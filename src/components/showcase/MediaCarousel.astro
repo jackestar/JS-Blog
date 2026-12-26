@@ -1,12 +1,15 @@
 ---
 import {Image, getImage} from 'astro:assets';
 import type {CollectionEntry} from 'astro:content';
+import {getDictionary, type Locale} from '../../i18n';
 
 interface Props {
   media: CollectionEntry<'showcases'>['data']['media'];
+  lang: Locale;
 }
 
-const {media} = Astro.props;
+const {media, lang} = Astro.props;
+const t = getDictionary(lang);
 
 // Video posters go through the image pipeline too, so the browser doesn't
 // download the original file.
@@ -26,7 +29,7 @@ const slides = await Promise.all(
       tabindex="0"
       role="group"
       aria-roledescription="carousel"
-      aria-label="Media"
+      aria-label={t.showcase.mediaLabel}
     >
       {slides.map((slide, i) => (
         <div
@@ -65,7 +68,7 @@ const slides = await Promise.all(
         <button
           class="dot"
           type="button"
-          aria-label={`Show media ${i + 1}`}
+          aria-label={t.showcase.showMediaLabel(i + 1)}
           aria-current={i === 0 ? 'true' : undefined}
         />
       ))}
