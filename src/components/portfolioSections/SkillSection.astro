@@ -17,7 +17,7 @@ const t = getDictionary(lang);
       <TopicCard
         title={skill.title}
         icon={skill.icon}
-        href={localizePath(skill.href, lang)}
+        href={skill.href ? localizePath(skill.href, lang) : undefined}
       >
         {skill.text}
       </TopicCard>

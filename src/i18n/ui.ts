@@ -4,7 +4,7 @@ export interface SkillCard {
   title: string;
   icon: string;
   /** Locale-neutral internal path, localized when rendered. */
-  href: string;
+  href?: string;
   text: string;
 }
 
@@ -54,55 +54,48 @@ const es: Dictionary = {
     {
       title: 'Diseño de Hardware',
       icon: 'tabler:cpu',
-      href: '/blog/baremetal/',
       text: 'VHDL, Quartus, Max+Plus II, EPLD, CPLD',
     },
     {
       title: 'Microcontroladores',
       icon: 'tabler:cpu',
-      href: '/blog/kicad/',
+      href: '/blog/baremetal/',
       text: 'STM32, AVR, ESP32, ASM, Baremetal, Embedded Linux',
     },
     {
       title: 'Diseño Electrónico',
       icon: 'tabler:circuit-transistor-npn',
-      href: '/blog/business-field-ops/',
+      href: '/blog/kicad',
       text: 'Diseño de librerías, KiCad, selección de tecnologías, electrónica industrial, electrónica de potencia, diseño de PCB',
     },
     {
       title: 'Simulación',
       icon: 'tabler:wave-sine',
-      href: '/blog/ejercicios-electronica-i/',
       text: 'LTSpice, MATLAB, Scilab, Quartus',
     },
     {
       title: 'Programación',
       icon: 'tabler:terminal-2',
-      href: '/blog/ejercicios-electronica-ii/',
       text: 'C/C++, Rust, Python, Bash, JavaScript/TypeScript',
     },
     {
       title: 'Sistemas Linux',
       icon: 'tabler:device-desktop-code',
-      href: '/blog/papers/',
       text: 'Kernel personalizado, Arch, Debian, Ubuntu, scripting, headless',
     },
     {
       title: 'Diseño y CAD',
       icon: 'tabler:file-3d',
-      href: '/blog/papers/',
       text: 'AutoCAD, GIMP, Inkscape, FreeCAD, Revit, Blender, diseño web, diseño gráfico',
     },
     {
       title: 'Ingeniería Industrial',
       icon: 'tabler:circuit-transformer',
-      href: '/blog/papers/',
       text: 'Control de motores, instrumentación, PLC',
     },
     {
       title: 'Documentación e Investigación',
       icon: 'tabler:file-text',
-      href: '/blog/papers/',
       text: 'Selección de tecnologías, lectura y creación de planos, automatización, optimización, sistemas de control, dibujo técnico',
     },
   ],
@@ -132,55 +125,48 @@ const en: Dictionary = {
     {
       title: 'Hardware Design',
       icon: 'tabler:cpu',
-      href: '/blog/baremetal/',
       text: 'VHDL, Quartus, Max+Plus II, EPLD, CPLD',
     },
     {
       title: 'Microcontrollers',
       icon: 'tabler:cpu',
-      href: '/blog/kicad/',
+      href: '/blog/baremetal',
       text: 'STM32, AVR, ESP32, ASM, Baremetal, Embedded Linux',
     },
     {
       title: 'Electronic Design',
       icon: 'tabler:circuit-transistor-npn',
-      href: '/blog/business-field-ops/',
+      href: '/blog/kicad',
       text: 'Library design, KiCad, technology selection, industrial electronics, power electronics, PCB design',
     },
     {
       title: 'Simulation',
       icon: 'tabler:wave-sine',
-      href: '/blog/ejercicios-electronica-i/',
       text: 'LTSpice, MATLAB, Scilab, Quartus',
     },
     {
       title: 'Programming',
       icon: 'tabler:terminal-2',
-      href: '/blog/ejercicios-electronica-ii/',
       text: 'C/C++, Rust, Python, Bash, JavaScript/TypeScript',
     },
     {
       title: 'Linux Systems',
       icon: 'tabler:device-desktop-code',
-      href: '/blog/papers/',
       text: 'Custom kernels, Arch, Debian, Ubuntu, scripting, headless',
     },
     {
       title: 'Design & CAD',
       icon: 'tabler:file-3d',
-      href: '/blog/papers/',
       text: 'AutoCAD, GIMP, Inkscape, FreeCAD, Revit, Blender, web design, graphic design',
     },
     {
       title: 'Industrial Engineering',
       icon: 'tabler:circuit-transformer',
-      href: '/blog/papers/',
       text: 'Motor control, instrumentation, PLC',
     },
     {
       title: 'Documentation & Research',
       icon: 'tabler:file-text',
-      href: '/blog/papers/',
       text: 'Technology selection, reading and creating technical drawings, automation, optimization, control systems, technical drafting',
     },
   ],
